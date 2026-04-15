@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APQC File Viewer</title>
+  <style>
+    :root {
+      font-family: Arial, sans-serif;
+      color: #111;
+      background: #f5f7fb;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 16px 24px;
+      background: #1f2937;
+      color: #f8fafc;
+      font-size: 1.1rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .container {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+    .nav-panel {
+      width: 220px;
+      min-width: 220px;
+      background: #ffffff;
+      border-right: 1px solid #d1d5db;
+      padding: 16px;
+      box-sizing: border-box;
+      overflow: auto;
+    }
+    .nav-panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #111827;
+    }
+    .file-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .file-list li {
+      margin-bottom: 8px;
+    }
+    .file-button {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      text-align: left;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #111827;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .file-button:hover,
+    .file-button:focus {
+      background: #e2e8f0;
+      border-color: #9ca3af;
+    }
+    .file-button.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .preview-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .preview-header {
+      padding: 16px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid #d1d5db;
+      font-size: 1rem;
+      color: #111827;
+      font-weight: 600;
+    }
+    .preview-frame {
+      flex: 1;
+      border: none;
+      width: 100%;
+      min-height: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>APQC File Viewer</header>
+  <div class="container">
+    <aside class="nav-panel">
+      <h2>Select APQC File</h2>
+      <ul class="file-list" id="fileList"></ul>
+    </aside>
+    <section class="preview-panel">
+      <div class="preview-header" id="previewTitle">Select a file from the left</div>
+      <iframe id="previewFrame" class="preview-frame" src="about:blank"></iframe>
+    </section>
+  </div>
+
+  <script>
+    const files = [
+      { id: 'apqc1', label: 'APQC 1', path: 'apqc1.html' },
+      { id: 'apqc2', label: 'APQC 2', path: 'apqc2.html' },
+      { id: 'apqc3', label: 'APQC 3', path: 'apqc3.html' },
+      { id: 'apqc4', label: 'APQC 4', path: 'apqc4.html' },
+      { id: 'apqc5', label: 'APQC 5', path: 'apqc5.html' }
+    ];
+
+    const fileList = document.getElementById('fileList');
+    const previewFrame = document.getElementById('previewFrame');
+    const previewTitle = document.getElementById('previewTitle');
+
+    function createFileItem(item) {
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'file-button';
+      button.textContent = item.label;
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.file-button').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        previewFrame.src = item.path;
+        previewTitle.textContent = item.label;
+      });
+      li.appendChild(button);
+      return li;
+    }
+
+    files.forEach(file => fileList.appendChild(createFileItem(file)));
+
+    if (files.length > 0) {
+      const firstButton = fileList.querySelector('.file-button');
+      firstButton && firstButton.click();
+    }
+  </script>
+</body>
+</html>
